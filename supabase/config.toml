@@ -1,0 +1,4 @@
+project_id = "cldjlqexedbewkoaeihs"
+
+[functions.personality-ai]
+verify_jwt = false

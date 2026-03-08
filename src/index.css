@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 250 30% 98%;
+    --foreground: 250 25% 10%;
+
+    --card: 250 40% 99%;
+    --card-foreground: 250 25% 10%;
+
+    --popover: 250 40% 99%;
+    --popover-foreground: 250 25% 10%;
+
+    --primary: 262 60% 58%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 250 30% 94%;
+    --secondary-foreground: 250 25% 15%;
+
+    --muted: 250 20% 95%;
+    --muted-foreground: 250 10% 45%;
+
+    --accent: 280 55% 65%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 250 25% 90%;
+    --input: 250 25% 90%;
+    --ring: 262 60% 58%;
+
+    --radius: 1rem;
+
+    --sidebar-background: 250 30% 97%;
+    --sidebar-foreground: 250 25% 15%;
+    --sidebar-primary: 262 60% 58%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 250 30% 94%;
+    --sidebar-accent-foreground: 250 25% 15%;
+    --sidebar-border: 250 25% 90%;
+    --sidebar-ring: 262 60% 58%;
+
+    /* Custom tokens */
+    --lavender: 262 60% 58%;
+    --lavender-light: 262 55% 92%;
+    --lavender-glow: 280 55% 65%;
+    --glass-bg: 250 40% 99% / 0.6;
+    --glass-border: 250 40% 95% / 0.5;
+    --card-bronze: 30 50% 55%;
+    --card-silver: 220 10% 72%;
+    --card-gold: 43 75% 55%;
+    --card-vip: 262 70% 50%;
+    --gradient-primary: linear-gradient(135deg, hsl(262 60% 58%), hsl(280 55% 65%));
+    --gradient-bronze: linear-gradient(135deg, hsl(30 50% 55%), hsl(35 60% 65%));
+    --gradient-silver: linear-gradient(135deg, hsl(220 10% 72%), hsl(220 15% 82%));
+    --gradient-gold: linear-gradient(135deg, hsl(43 75% 55%), hsl(38 80% 65%));
+    --gradient-vip: linear-gradient(135deg, hsl(262 70% 50%), hsl(300 60% 55%));
+    --shadow-glow: 0 8px 32px -8px hsl(262 60% 58% / 0.25);
+    --shadow-card: 0 4px 24px -4px hsl(262 60% 58% / 0.12);
+  }
+
+  .dark {
+    --background: 250 25% 6%;
+    --foreground: 250 20% 95%;
+    --card: 250 25% 9%;
+    --card-foreground: 250 20% 95%;
+    --popover: 250 25% 9%;
+    --popover-foreground: 250 20% 95%;
+    --primary: 262 60% 62%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 250 20% 14%;
+    --secondary-foreground: 250 20% 95%;
+    --muted: 250 20% 14%;
+    --muted-foreground: 250 10% 55%;
+    --accent: 280 55% 65%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 250 20% 16%;
+    --input: 250 20% 16%;
+    --ring: 262 60% 62%;
+    --sidebar-background: 250 25% 8%;
+    --sidebar-foreground: 250 20% 95%;
+    --sidebar-primary: 262 60% 62%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 250 20% 14%;
+    --sidebar-accent-foreground: 250 20% 95%;
+    --sidebar-border: 250 20% 16%;
+    --sidebar-ring: 262 60% 62%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-card/60 backdrop-blur-xl border border-border/50 rounded-2xl;
+    box-shadow: var(--shadow-card);
+  }
+  .glass-card-elevated {
+    @apply bg-card/70 backdrop-blur-2xl border border-border/40 rounded-2xl;
+    box-shadow: var(--shadow-glow);
+  }
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+  .gradient-bronze {
+    background: var(--gradient-bronze);
+  }
+  .gradient-silver {
+    background: var(--gradient-silver);
+  }
+  .gradient-gold {
+    background: var(--gradient-gold);
+  }
+  .gradient-vip {
+    background: var(--gradient-vip);
+  }
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background: var(--gradient-primary);
+  }
+  .glow-primary {
+    box-shadow: var(--shadow-glow);
+  }
+}
+
+@layer utilities {
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+  .rotate-y-180 {
+    transform: rotateY(180deg);
+  }
+}
